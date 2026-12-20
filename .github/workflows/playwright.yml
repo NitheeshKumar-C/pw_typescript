@@ -74,7 +74,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload Playwright test results and traces
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('test-results/**') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-test-results
