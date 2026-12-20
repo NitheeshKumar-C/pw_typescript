@@ -42,10 +42,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: pnpm test:allure
+        run: pnpm test
         env:
           CI: true
 
@@ -97,7 +97,7 @@ jobs:
           path: allure-report/
 
   cleanup-artifacts:
-    name: Keep Artifacts From Latest 4 Runs
+    name: Keep Artifacts From Latest 3 Runs
     needs: test
     if: >-
       ${{
@@ -113,7 +113,7 @@ jobs:
       contents: read
 
     steps:
-      - name: Keep artifacts from latest 4 runs
+      - name: Keep artifacts from latest 3 runs
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
