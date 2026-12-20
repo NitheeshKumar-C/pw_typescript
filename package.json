@@ -11,9 +11,9 @@
 		"test:ui:headed": "playwright test --project=saucedemo --headed",
 		"test:list": "playwright test --list",
 		"test:report": "playwright show-report",
-		"test:allure": "playwright test",
-		"allure:generate": "allure generate allure-results --output allure-report",
-		"allure:open": "allure open allure-report",
+		"test:clean": "rm -rf allure-results/* allure-report/* test-results/*",
+		"allure:generate": " allure generate allure-results --output allure-report",
+		"allure:open": "allure open allure-report --port 4040",
 		"allure:serve": "allure serve allure-results"
 	},
 	"keywords": [],

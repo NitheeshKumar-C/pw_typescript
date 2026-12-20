@@ -1,0 +1,26 @@
+services:
+  playwright:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    init: true
+    ipc: host
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+      - ./allure-results:/app/allure-results
+      - ./allure-report:/app/allure-report
+
+    ports:
+      - "127.0.0.1:4040:4040"
+
+    stdin_open: true
+    tty: true
+
+    command: >
+        sh -c "find allure-report -mindepth 1 -delete &&
+        sleep infinity"
