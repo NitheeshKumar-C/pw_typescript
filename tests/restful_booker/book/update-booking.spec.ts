@@ -17,7 +17,7 @@ test.describe("Booking - Update Booking", () => {
 
     booking.firstname='spidey';
 
-    const updateRes = await bookingApi.updateBooking(20,booking,authToken);
+    const updateRes = await bookingApi.updateBooking(20,booking, authToken);
     const updatedBooking = await updateRes.json();
     expect(updatedBooking.firstname).toBe('spidey');
   });

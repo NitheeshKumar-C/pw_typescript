@@ -1,6 +1,6 @@
 import { test, expect } from "../../../fixtures/saucedemo.fixture";
 import { InventoryPage } from "../../../src/sauce_demo/pages/inventory/inventory.page";
-import { CartPage } from "../../../src/sauce_demo/pages/cart/cart.page";
+import { CartPage } from "../../../src/sauce_demo/pages/cart/cart.page"; 
 import { InventoryItemPage } from "../../../src/sauce_demo/pages/inventory/inventory-item.page";
 
 test("Add product from inventory page", async ({ page, loggedIn }) => {
@@ -12,7 +12,6 @@ test("Add product from inventory page", async ({ page, loggedIn }) => {
 	let products: string[] = await cartPage.getCartItemNames();
 	expect(products).toEqual(["Sauce Labs Backpack", "Sauce Labs Bolt T-Shirt"]);
     await inventoryPage.header.logout();
-    
 });
 
 test("Add product from inventory item page", async ({ page, loggedIn }) => {
