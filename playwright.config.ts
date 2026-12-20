@@ -26,13 +26,18 @@ export default defineConfig({
 
   outputDir: "test-results",
 
+  use: {
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
+  },
+
   projects: [
     {
       name: "api",
       testMatch: "**/restful_booker/**/*.spec.ts",
       use: {
         baseURL: "https://restful-booker.herokuapp.com",
-        trace: "retain-on-failure",
       },
     },
 
@@ -42,7 +47,6 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         baseURL: "https://www.saucedemo.com/",
-        trace: "retain-on-failure",
       },
     },
   ],
